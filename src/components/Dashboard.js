@@ -21,7 +21,7 @@ function Dashboard({ token, user, onLogout }) {
 
   const fetchUrls = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/urls', { headers });
+      const res = await fetch('https://linksnip-backend-89ff.onrender.com/api/urls', { headers });
       const data = await res.json();
       setUrls(data);
     } catch (err) {
@@ -36,7 +36,7 @@ function Dashboard({ token, user, onLogout }) {
     setSuccess('');
 
     try {
-      const res = await fetch('http://localhost:5000/api/shorten', {
+      const res = await fetch('https://linksnip-backend-89ff.onrender.com/api/shorten', {
         method: 'POST',
         headers,
         body: JSON.stringify({ originalUrl, customAlias, expiryDays: expiryDays || null })
@@ -56,7 +56,7 @@ function Dashboard({ token, user, onLogout }) {
 
   const handleDelete = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/urls/${id}`, { method: 'DELETE', headers });
+      await fetch(`https://linksnip-backend-89ff.onrender.com/api/urls/${id}`, { method: 'DELETE', headers });
       fetchUrls();
     } catch (err) {
       setError('Failed to delete');
@@ -143,7 +143,7 @@ function Dashboard({ token, user, onLogout }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: '0 0 4px', fontSize: '13px', color: '#888', wordBreak: 'break-all' }}>{url.originalUrl.substring(0, 60)}...</p>
-                    <a href={`http://localhost:5000/${url.shortCode}`} target="_blank" rel="noreferrer" style={{ color: '#667eea', fontWeight: 'bold', fontSize: '14px' }}>
+                    <a href={`https://linksnip-backend-89ff.onrender.com/${url.shortCode}`} target="_blank" rel="noreferrer" style={{ color: '#667eea', fontWeight: 'bold', fontSize: '14px' }}>
                       localhost:5000/{url.shortCode}
                     </a>
                     <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
@@ -152,7 +152,7 @@ function Dashboard({ token, user, onLogout }) {
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
-                    <button onClick={() => handleCopy(`http://localhost:5000/${url.shortCode}`)} style={{ padding: '6px 12px', background: '#667eea', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }}>Copy</button>
+                    <button onClick={() => handleCopy(`https://linksnip-backend-89ff.onrender.com/${url.shortCode}`)} style={{ padding: '6px 12px', background: '#667eea', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }}>Copy</button>
                     <button onClick={() => setQrModal(url)} style={{ padding: '6px 12px', background: '#764ba2', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }}>QR</button>
                     <button onClick={() => handleDelete(url._id)} style={{ padding: '6px 12px', background: '#e53e3e', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px' }}>Delete</button>
                   </div>
@@ -169,7 +169,7 @@ function Dashboard({ token, user, onLogout }) {
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', textAlign: 'center', maxWidth: '300px' }}>
             <h3 style={{ margin: '0 0 16px' }}>QR Code</h3>
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://localhost:5000/${qrModal.shortCode}`}
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://linksnip-backend-89ff.onrender.com/${qrModal.shortCode}`}
               alt="QR Code"
               style={{ width: '200px', height: '200px' }}
             />
