@@ -17,7 +17,7 @@ function Auth({ onLogin }) {
       : { name: form.name, email: form.email, password: form.password };
 
     try {
-      const res = await fetch(`https://linksnip-backend-89ff.onrender.com${endpoint}`, {
+      const res = await fetch(`https://linksnip-backend-1.onrender.com${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
