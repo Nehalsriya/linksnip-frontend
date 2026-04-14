@@ -144,7 +144,7 @@ function Dashboard({ token, user, onLogout }) {
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: '0 0 4px', fontSize: '13px', color: '#888', wordBreak: 'break-all' }}>{url.originalUrl.substring(0, 60)}...</p>
                     <a href={`https://linksnip-backend-1.onrender.com/${url.shortCode}`} target="_blank" rel="noreferrer" style={{ color: '#667eea', fontWeight: 'bold', fontSize: '14px' }}>
-                      localhost:5000/{url.shortCode}
+                      linksnip-backend-1.onrender.com/{url.shortCode}
                     </a>
                     <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
                       <span style={{ fontSize: '12px', background: '#f0f0f0', padding: '2px 8px', borderRadius: '12px' }}>Clicks: {url.clicks}</span>
@@ -173,7 +173,7 @@ function Dashboard({ token, user, onLogout }) {
               alt="QR Code"
               style={{ width: '200px', height: '200px' }}
             />
-            <p style={{ fontSize: '12px', color: '#888', margin: '12px 0' }}>localhost:5000/{qrModal.shortCode}</p>
+            <p style={{ fontSize: '12px', color: '#888', margin: '12px 0' }}>linksnip-backend-1.onrender.com/{qrModal.shortCode}</p>
             <button onClick={() => setQrModal(null)} style={{ padding: '8px 24px', background: '#667eea', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>Close</button>
           </div>
         </div>
